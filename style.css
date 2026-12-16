@@ -700,3 +700,12 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
 @media(max-width:860px){.dash{grid-template-columns:1fr;gap:0}.panel{padding:.8rem}#locationForm{margin:0;width:100%}#plants span{max-width:155px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 [data-weather="Bulutlu"]:before,[data-weather="Sisli"]:before{background:radial-gradient(ellipse at 12% 15%,#e3edf84f,transparent 38%),radial-gradient(ellipse at 88% 48%,#d9eeff48,transparent 45%)}
+.reward{justify-content:flex-start}
+.reward div{flex:1;min-width:145px}
+.reward small,#shieldStatus{color:#8de7dc}
+#claim:not(:disabled),#useShield:not(:disabled){background:#ffab64;color:#001838;font-weight:700}
+.panel button:disabled{opacity:.75;cursor:default}
+#protect{margin-top:1rem;padding:.75rem;font-size:.87rem}
+#shieldHelp{margin:.25rem 0;color:#c7d7ee}
+#gap{background:#103556;color:white;padding:.45rem;border-radius:8px;border:1px solid #527092;font:inherit;max-width:100%}
+.calendar-day.protected{background:#104b55;border:2px dashed #72e4d4;color:#affff4}

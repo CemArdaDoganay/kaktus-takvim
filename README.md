@@ -41,3 +41,7 @@ Toplam gün ile ardışık gün farklı ölçülerdir. Örneğin ayın 1, 2 ve 4
 - Kaktüs bugün işaretliyse mutlu, yalnızca dün işaretliyse heyecanlı, daha eski kayıtlarda özlemli görünür. Boş takvimde ilk günü bekler.
 - [Open-Meteo](https://open-meteo.com/) hava ve şehir araması verilerini sağlar ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Başlangıç şehri İstanbul. Aramada ilk eşleşme kullanılır. Şehir sorgusu ve şehir koordinatları hizmete gönderilir. Cihaz konumu okunmaz. Hava 15 dakikada bir yenilenir.
 - Pomodoro tüm bahçe için ortak çalışır. 25 dakika odaklan, sonra 5 dakikalık molayı başlat. Bitiş zamanı kaydedildiği için sayfayı yenileyebilirsin. Seans bitince gün otomatik işaretlenmez.
+
+## Günlük ödül ve seri koruma
+
+Yerel takvim gününde bir kez **Ödülü al** düğmesiyle ortak bahçe bakiyesine bir koruyucu eklenir. Kullanılmayanlar birikir. Her koruyucu seçilen kaktüste işaretli veya korunan bir günün hemen ardından gelen geçmiş bir tarihi kapatır. Örneğin 1 ve 3 işaretliyken 2 korunursa seri 3, tamamlanan gün sayısı 2 olur. Turkuaz kesikli güne dokunmak koruyucuyu iade eder. Ödül ve kullanımlar aynı tarayıcıda tutulur. Demo bakiyeyi değiştirmez.

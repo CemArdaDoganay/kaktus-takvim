@@ -34,8 +34,10 @@ const orchard = (() => {
       try {title=localStorage.getItem('cem_habit_title_v1'+id)} catch {}
       const dates=read('cem_habit_dates_v1'+id,[]);
       const days=Array.isArray(dates)?dates.filter(d=>typeof d==='string').map(d=>Date.parse(d)).sort((a,b)=>a-b):[];
+      const protectedDays=read('cactus_rewards_v1',{}).used?.[id] || [];
+      const sequence=[...new Set([...days,...protectedDays.map(d=>Date.parse(d))])].sort((a,b)=>a-b);
       let run=0,best=0;
-      days.forEach((d,i)=>{run=d-days[i-1]===86400000?run+1:1;best=Math.max(best,run)});
+      sequence.forEach((d,i)=>{run=d-sequence[i-1]===86400000?run+1:1;best=Math.max(best,run)});
       const stage=[0,1,7,15,30,45,60,90].filter(x=>x<=best).length;
       const b=document.createElement('button');
       b.setAttribute('aria-pressed',String(id===suffix));

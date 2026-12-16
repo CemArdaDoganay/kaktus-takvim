@@ -165,10 +165,10 @@
     return stageIndex;
   }
 
-  const today = new Date();
+  let today = new Date();
   let viewYear = today.getFullYear();
   let viewMonth = today.getMonth();
-  const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+  let todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
   const personal = new Set([...loadCheckedDates()].filter(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= todayKey));
   let checkedDates = personal;
   const demo = document.querySelector("#demo");
@@ -215,9 +215,83 @@
     });
   }
 
+  const rewardKey = 'cactus_rewards_v1';
+  const $ = id => document.getElementById(id);
+  const readRewards = () => {
+    try {return JSON.parse(localStorage.getItem(rewardKey)) || {last:'',count:0,used:{}}}
+    catch {return {last:'',count:0,used:{}}}
+  };
+  const protectedDates = r => r.used[orchard.suffix] || [];
+  function nextDate(key) {
+    const date = new Date(key+'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate()+1);
+    return date.toISOString().slice(0,10);
+  }
+  function updateRewards(){
+    const r=readRewards();
+    const claimed=r.last>=todayKey;
+    $('claim').disabled=claimed || !demo.hidden;
+    $('claim').textContent=claimed?'Bugünkü ödül alındı':'Ödülü al · +1 koruyucu';
+    $('balance').textContent='Bahçede '+r.count+' koruyucu · Her gün +1';
+    $('protect').hidden=!demo.hidden;
+    const used=protectedDates(r);
+    const sequence=new Set([...personal,...used]);
+    const gaps=[...sequence].sort().reverse().map(nextDate).filter(d=>d<todayKey && !sequence.has(d));
+    $('gap').replaceChildren(...gaps.map(d=>new Option(new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{dateStyle:'long'}),d)));
+    $('gap').hidden=$('useShield').hidden=!gaps.length;
+    $('useShield').disabled=!r.count;
+    $('shieldHelp').textContent=(gaps.length?'Bir gün seç. Korunan gün seriye eklenir, toplam işaretli gün sayısı değişmez.':'İşaretli bir günün ardından kaçırdığın tarihler burada görünür.')+
+      (used.length?' Turkuaz güne dokunarak koruyucuyu geri alabilirsin.':'');
+  }
+  function changeReward(action){
+    if(!demo.hidden)return;
+    const r=readRewards();
+    const msg=action(r);
+    if(!msg)return updateRewards();
+    try {localStorage.setItem(rewardKey,JSON.stringify(r))}
+    catch {$('shieldStatus').textContent='Kaydedilemedi. Tarayıcı izinlerini kontrol et.';return}
+    $('shieldStatus').textContent=msg;
+    renderCalendar();
+    renderStats();
+  }
+  $('claim').onclick=()=>changeReward(r=>{
+    if(r.last>=todayKey)return;
+    r.last=todayKey;r.count++;
+    return 'Bahçene bir koruyucu eklendi.';
+  });
+  $('useShield').onclick=()=>changeReward(r=>{
+    const day=$('gap').value;
+    const used=protectedDates(r);
+    if(!day || day>=todayKey || !r.count || personal.has(day) || used.includes(day))return;
+    r.used[orchard.suffix]=[...used,day];r.count--;
+    return 'Serin korundu.';
+  });
+  function refund(day){
+    changeReward(r=>{
+      const used=protectedDates(r);
+      if(!used.includes(day))return;
+      r.used[orchard.suffix]=used.filter(d=>d!==day);r.count++;
+      return 'Koruyucu bahçene geri döndü.';
+    });
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key===rewardKey){renderCalendar();renderStats()}
+  });
+  function checkDay(){
+    const now=new Date();
+    const key=formatDateKey(now.getFullYear(),now.getMonth(),now.getDate());
+    if(key!==todayKey){
+      today=now;todayKey=key;
+      if(demo.hidden){renderCalendar();renderStats()}else preview();
+    }
+  }
+  setInterval(checkDay,30000);
+  document.addEventListener('visibilitychange',checkDay);
+
   let previousStage;
   function renderStats(water = false) {
-    const streak = calculateMaxConsecutiveStreak(checkedDates);
+    updateRewards();
+    const streak = calculateMaxConsecutiveStreak(demo.hidden ? new Set([...personal,...protectedDates(readRewards())]) : checkedDates);
     streakEl.textContent = `${streak} gün`;
     totalEl.textContent = `${checkedDates.size} gün`;
     renderPlant(streak);
@@ -243,6 +317,7 @@
     monthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
     calendarGrid.innerHTML = "";
 
+    const shields=new Set(demo.hidden?protectedDates(readRewards()):[]);
     const firstDay = new Date(viewYear, viewMonth, 1);
     const leadingEmpty = (firstDay.getDay() + 6) % 7; // Pazartesi başlangıçlı hafta
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -272,9 +347,24 @@
         `${day} ${MONTH_NAMES[viewMonth]} ${viewYear}${isChecked ? " (işaretli)" : ""}`
       );
 
+      if(shields.has(dateKey)){
+        btn.classList.add('protected');
+        btn.setAttribute('aria-label',btn.getAttribute('aria-label')+' · Korundu, geri al');
+      }
       btn.addEventListener("click", () => {
+        if(shields.has(dateKey)){refund(dateKey);return}
         if (checkedDates.has(dateKey)) {
           checkedDates.delete(dateKey);
+          // Return shields that no longer extend a completed day.
+          if (shields.has(nextDate(dateKey))) {
+            changeReward(r=>{
+              const used=new Set(protectedDates(r));
+              let cursor=nextDate(dateKey);
+              while(used.delete(cursor)){r.count++;cursor=nextDate(cursor)}
+              r.used[orchard.suffix]=[...used];
+              return 'Bağlantısı kesilen koruyucular bahçene döndü.';
+            });
+          }
         } else {
           checkedDates.add(dateKey);
         }
@@ -339,6 +429,13 @@
 
   resetBtn.addEventListener("click", () => {
     if (!confirm("Tüm işaretli günler silinsin mi?")) return;
+    if(protectedDates(readRewards()).length){
+      changeReward(r=>{
+        r.count+=protectedDates(r).length;
+        r.used[orchard.suffix]=[];
+        return 'Koruyucular bahçene geri döndü.';
+      });
+    }
     checkedDates.clear();
     saveCheckedDates(checkedDates);
     renderCalendar();
