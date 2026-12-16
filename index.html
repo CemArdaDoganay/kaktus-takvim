@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaktüs Takvimi · Günlük alışkanlık takibi</title>
+  <link rel="icon" type="image/png" href="stages/asama-5.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="habit-section" aria-labelledby="aliskanlik-takvimi-baslik">
+      <div class="habit-header">
+        <div>
+          <h1 id="aliskanlik-takvimi-baslik" class="section-title">Kaktüs Takvimi</h1>
+          <p class="habit-subtitle">Tamamladığın günleri işaretle. En uzun serin 7 güne ulaşınca kaktüsün çiçek açar.</p>
+        </div>
+        <label class="habit-name-field" for="habit-title-input">
+          <span>Takip edilen alışkanlık</span>
+          <input
+            type="text"
+            id="habit-title-input"
+            maxlength="60"
+            value="Günlük kodlama ve proje çalışması"
+            placeholder="Örn: 30 dk kodlama, kitap okuma..."
+          >
+        </label>
+      </div>
+
+      <div class="habit-layout">
+        <article class="plant-card" aria-live="polite">
+          <div class="plant-frame">
+            <img
+              id="plant-image"
+              src="stages/asama-1.png"
+              alt="Aşama 1: Saksıda bekleyen kaktüs tohumu teknik çizim illüstrasyonu"
+            >
+          </div>
+          <div class="plant-info">
+            <div class="plant-meta-row">
+              <span id="plant-stage-badge" class="stage-badge">Aşama 1 / 5</span>
+              <span id="plant-next-hint" class="plant-next-hint">İlk günü işaretle, filizlensin</span>
+            </div>
+            <h3 id="plant-stage-title">Tohum</h3>
+            <p id="plant-stage-desc">Kaktüsün henüz toprak altında bekliyor. İlk gününü işaretleyerek büyümeyi başlat.</p>
+            <div id="stage-steps" class="stage-steps" aria-label="Büyüme aşamaları"></div>
+          </div>
+        </article>
+
+        <div class="calendar-card">
+          <div class="habit-stats">
+            <div class="stat-box">
+              <span class="stat-label">En uzun seri</span>
+              <strong id="streak-count" class="stat-value">0 gün</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Toplam İşaretli</span>
+              <strong id="total-count" class="stat-value">0 gün</strong>
+            </div>
+          </div>
+
+          <label id="demo" hidden>Demo · Kayıtların değişmez
+            <input type="range" min="0" max="7" value="7" aria-label="Örnek seri uzunluğu">
+          </label>
+          <div class="calendar-nav">
+            <button type="button" id="prev-month" class="calendar-nav-btn" aria-label="Önceki ay">&#8249;</button>
+            <h3 id="calendar-month-label" class="calendar-month-label">Aralık 2026</h3>
+            <button type="button" id="next-month" class="calendar-nav-btn" aria-label="Sonraki ay">&#8250;</button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Pzt</span>
+            <span>Sal</span>
+            <span>Çar</span>
+            <span>Per</span>
+            <span>Cum</span>
+            <span>Cmt</span>
+            <span>Paz</span>
+          </div>
+
+          <div id="calendar-grid" class="calendar-grid" role="group" aria-label="Aylık alışkanlık takvimi"></div>
+
+          <div class="calendar-actions">
+            <button type="button" id="today-btn" class="habit-btn-secondary">Bugüne Git</button>
+            <button type="button" id="demo-streak-btn" class="habit-btn-secondary">7 günlük demo</button>
+            <button type="button" id="reset-habit-btn" class="habit-btn-ghost">Günleri temizle</button>
+          </div>
+          <p id="storage" role="status">Kayıtların yalnızca bu tarayıcıda saklanır.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script src="habit.js"></script>
+</body></html>
