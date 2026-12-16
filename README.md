@@ -14,7 +14,7 @@ Teknik çizim tarzı, bitkinin gelişimini adım adım incelemeyi kolaylaştır�
 Beş çizim ChatGPT ile yürütülen görsel çalışmasından geliyor. stages klasöründeki PNG dosyalarını kullandım. Örnek üretim istemi (yeniden yazım) — “Aynı saksıyı ve kare kadrajı koru. Lacivert zemine ince beyaz teknik çizgilerle iki kollu bir kaktüs çiz. Tepesinde tek turuncu çiçek olsun. Yazı ekleme.”
 
 ## Teknoloji
-HTML sayfanın yapısını, CSS Grid takvimin yedi sütununu ve mobil düzeni oluşturur. Harici kütüphane yok. JavaScript Set her tarihi bir kez tutar. habit.js içinde calculateMaxConsecutiveStreak tarihleri UTC gün numaralarına çevirir, sıralar ve en uzun ardışık diziyi bulur. renderPlant uygun çizimi seçer. localStorage başlığı ve tarihleri aynı tarayıcıda saklar. Hesap veya cihazlar arası eşitleme yoktur.
+HTML sayfanın yapısını, CSS Grid takvimin yedi sütununu ve mobil düzeni oluşturur. [GSAP 3.13.0](https://gsap.com/standard-license/) giriş, sulama, büyüme ve çiçek kutlamasını zamanlar. Hareket azaltma tercihi açıksa efektler atlanır. İlham kaynağı [dersin GSAP demosu](https://web.meozkan.com/en/hafta/12/eglence#deneme). JavaScript Set her tarihi bir kez tutar. habit.js içinde calculateMaxConsecutiveStreak tarihleri UTC gün numaralarına çevirir, sıralar ve en uzun ardışık diziyi bulur. renderPlant uygun çizimi seçer. localStorage başlığı ve tarihleri aynı tarayıcıda saklar. Hesap veya cihazlar arası eşitleme yoktur.
 
 ## Yapay zekâ ile çalışma
 Codex ile mevcut takvim kodunu ayırdım ve tarayıcı testleri yaptım. 11 Aralık tarihli ChatGPT konuşmasından iki görsel istemi ve bu sürümün geliştirme isteğinden bir alıntı —

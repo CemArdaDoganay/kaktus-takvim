@@ -634,3 +634,9 @@ button:focus-visible,
 .stage-step strong,.stage-step{font-size:.66rem;overflow-wrap:anywhere}
 .calendar-grid,.calendar-weekdays{gap:4px}
 }
+.plant-frame{position:relative}
+.particle{position:absolute;pointer-events:none}
+.drop{width:2.3%;aspect-ratio:1;border-radius:50% 50% 50% 0;background:#72ddff;box-shadow:0 0 8px #67d7ff}
+.spark{width:2.4%;height:4%;border-radius:80% 10%;background:#ff771b}
+.spark:nth-child(3n){background:#ffe391}
+.spark:nth-child(3n+1){background:white}

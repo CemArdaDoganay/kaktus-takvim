@@ -211,11 +211,20 @@
     });
   }
 
-  function renderStats() {
+  let previousStage;
+  function renderStats(water = false) {
     const streak = calculateMaxConsecutiveStreak(checkedDates);
     streakEl.textContent = `${streak} gün`;
     totalEl.textContent = `${checkedDates.size} gün`;
     renderPlant(streak);
+    const stage = getStageForStreak(streak);
+    const growth = stage > previousStage;
+    if (water || stage !== previousStage) {
+      window.dispatchEvent(new CustomEvent("plant-change", {
+        detail: { water, growth, bloom: growth && stage === PLANT_STAGES.length - 1 }
+      }));
+    }
+    previousStage = stage;
   }
 
   function renderCalendar() {
@@ -259,7 +268,7 @@
         }
         saveCheckedDates(checkedDates);
         renderCalendar();
-        renderStats();
+        renderStats(!isChecked);
         calendarGrid.querySelectorAll("button")[day - 1].focus();
       });
 
