@@ -11,17 +11,17 @@ Günlük bir hedef seçen öğrenciler, tamamladıkları günleri işaretleyerek
 ## Görsel dil
 Teknik çizim tarzı, bitkinin gelişimini adım adım incelemeyi kolaylaştırıyor. Lacivert zemin (#001838), mavi paneller (#00204A), beyaz çizgiler (#FFFFFF) ve turuncu vurgu (#FF771B) kullandım. Yazılar cihazın sistem fontuyla gösterilir (macOS’ta sistem fontu, Windows’ta Segoe UI).
 
-Beş yapay zekâ çizimi projenin stages klasöründen geliyor. Örnek üretim istemi (yeniden yazım) — “Aynı saksıyı ve kare kadrajı koru. Lacivert zemine ince beyaz teknik çizgilerle iki kollu bir kaktüs çiz. Tepesinde tek turuncu çiçek olsun. Yazı ekleme.”
+Beş çizim ChatGPT ile yürütülen görsel çalışmasından geliyor. stages klasöründeki PNG dosyalarını kullandım. Örnek üretim istemi (yeniden yazım) — “Aynı saksıyı ve kare kadrajı koru. Lacivert zemine ince beyaz teknik çizgilerle iki kollu bir kaktüs çiz. Tepesinde tek turuncu çiçek olsun. Yazı ekleme.”
 
 ## Teknoloji
 HTML sayfanın yapısını, CSS Grid takvimin yedi sütununu ve mobil düzeni oluşturur. Harici kütüphane yok. JavaScript Set her tarihi bir kez tutar. habit.js içinde calculateMaxConsecutiveStreak tarihleri UTC gün numaralarına çevirir, sıralar ve en uzun ardışık diziyi bulur. renderPlant uygun çizimi seçer. localStorage başlığı ve tarihleri aynı tarayıcıda saklar. Hesap veya cihazlar arası eşitleme yoktur.
 
 ## Yapay zekâ ile çalışma
-Codex ile mevcut takvim kodunu ayırdım ve tarayıcı testleri yaptım. Çalışmayı özetleyen üç istem (birebir alıntı değildir) —
+Codex ile mevcut takvim kodunu ayırdım ve tarayıcı testleri yaptım. 11 Aralık tarihli ChatGPT konuşmasından iki görsel istemi ve bu sürümün geliştirme isteğinden bir alıntı —
 
-- Mevcut takvim mantığını ve beş çizimi koruyarak bağımsız bir uygulama hazırla.
-- Örnek seriyi gerçek kayıtları değiştirmeden göster.
-- Mobil taşmayı, seri eşiklerini ve yenileme sonrası kayıtları test et.
+- Match the exact visual style of the reference cactus blueprint illustration: flat solid deep navy blue background (#001838), crisp clean white minimalist technical blueprint line art, subtle white architectural dimension arrows framing the subject, no text or numbers. Show Stage 1 of a growing cactus: a simple clean minimalist flowerpot drawn in white outlines, with a small cute glowing bright orange seed (#ff771b) resting gently in the soil mound, waiting to sprout. Centered composition, square 1:1, clean vector aesthetic.
+- Match the exact visual style of the reference cactus blueprint illustration: flat solid deep navy blue background (#001838), crisp clean white minimalist technical blueprint line art, dashed vertical rib line, subtle white architectural dimension arrows framing the subject, no text or numbers. Show Stage 2 of the growing cactus in the same white-outlined flowerpot: a tiny cute baby cactus sprout with rounded top, tiny spines, and a small smiling kawaii face (two white dot eyes and tiny smile). Keep a subtle bright orange seed shell or tiny orange highlight (#ff771b) at the base. Centered composition, square 1:1.
+- “mevcut kodu koruyarak eksikleri tamamla, test et, yayınlama ve teslim için hazırla.”
 
 İlk tasarımda kişisel tanıtım ve müzik klavyesi takvimle aynı sayfadaydı. Son sürümde doğrudan hedef ve takvimle başlanıyor. Eski demo kayıtların üzerine yazıyordu. Yeni sürümde örnek günler ayrı bir Set içinde kalıyor.
 
