@@ -1,6 +1,6 @@
 (() => {
   /*
-   * Bitkinin 5 büyüme aşaması ve kendi ürettiğin görseller.
+   * Bitkinin 8 büyüme aşaması ve kendi ürettiğin görseller.
    */
   const PLANT_STAGES = [
     {
@@ -39,10 +39,13 @@
       minStreak: 30,
       title: "Çiçek Açan Kaktüs",
       shortLabel: "30+ gün",
-      description: "Tebrikler! 30 günlük seriyle kaktüsün en güçlü haline ulaştı ve turuncu çiçek açtı.",
+      description: "Tebrikler! 30 günlük seriyle kaktüsün ilk çiçeklerini açtı.",
       image: "stages/asama-5.png",
       alt: "Aşama 5: Turuncu çiçek açmış tam gelişmiş kaktüs teknik çizim illüstrasyonu",
     },
+    {minStreak:45, title:"Üçlü Çiçek", shortLabel:"45+ gün", description:"Sol kolda da bir çiçek açtı. Artık üç çiçeğin var!", image:"stages/asama-6.svg", alt:"Üç turuncu çiçekli kaktüs"},
+    {minStreak:60, title:"Bahar Kaktüsü", shortLabel:"60+ gün", description:"İki aylık emeğinle yeni bir kol büyüdü, çiçekler çoğaldı.", image:"stages/asama-7.svg", alt:"Üç kollu, altı çiçekli kaktüs"},
+    {minStreak:90, title:"Taçlı Kaktüs", shortLabel:"90+ gün", description:"90 gün üst üste! Altın tacı kazandın. Serin büyümeye devam ediyor.", image:"stages/asama-8.svg", alt:"Altın taçlı, yıldızlarla çevrili kaktüs"},
   ];
 
   const MONTH_NAMES = [
@@ -181,7 +184,8 @@
     const stage = PLANT_STAGES[stageIdx];
     const nextStage = PLANT_STAGES[stageIdx + 1];
 
-    plantImg.src = stage.image;
+    plantImg.closest(".art").dataset.stage = stageIdx + 1;
+    if (plantImg.getAttribute("src") !== stage.image) plantImg.src = stage.image;
     plantImg.alt = stage.alt;
     plantBadge.textContent = `Aşama ${stageIdx + 1} / ${PLANT_STAGES.length}`;
     plantTitle.textContent = stage.title;
@@ -221,7 +225,7 @@
     const growth = stage > previousStage;
     if (water || stage !== previousStage) {
       window.dispatchEvent(new CustomEvent("plant-change", {
-        detail: { water, growth, bloom: growth && stage === PLANT_STAGES.length - 1 }
+        detail: { water, growth, bloom: growth && stage >= 4 }
       }));
     }
     previousStage = stage;
@@ -313,7 +317,7 @@
   demoBtn.addEventListener("click", () => {
     demo.hidden = !demo.hidden;
     resetBtn.hidden = habitInput.disabled = !demo.hidden;
-    demoBtn.textContent = demo.hidden ? "30 günlük demo" : "Demodan çık";
+    demoBtn.textContent = demo.hidden ? "90 günlük demo" : "Demodan çık";
     if (!demo.hidden) {
       slider.value = slider.max;
       preview();

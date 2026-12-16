@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 350">
+ <defs>
+ <g id="flower" fill="#ff771b" stroke="none"><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(0)"/><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(60)"/><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(120)"/><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(180)"/><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(240)"/><ellipse cy="-6" rx="3.8" ry="6" transform="rotate(300)"/><circle r="3" fill="white"/></g>
+ <g id="arm" fill="#001838"><path d="M202 122 Q224 123 224 107 V90 a11 11 0 0 1 22 0 v19 Q246 145 202 145"/>
+ <path stroke-dasharray="2 4" stroke-width=".9" fill="none" d="M235 85v23Q235 134 205 134"/><path d="M224 100l-5 -2m27 1l5 -2m-6 22l5 2m-17 16l3 5"/></g>
+ </defs>
+ <rect width="350" height="350" fill="#001838"/>
+ <g stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width=".9" d="M77 45v235M72 45h10M72 280h10m38 15h110M120 290v10m110 -10v10"/>
+ <path fill="white" stroke="none" d="M77 45l-3 6h6zM77 280l-3 -6h6zM120 295l6 -3v6zM230 295l-6 -3v6z"/>
+ <use href="#arm"/><use href="#arm" transform="translate(350 27) scale(-1 1)"/>
+ <use href="#arm" transform="translate(48 84) scale(.68)"/><path fill="#001838" d="M140 216Q134 201 134 165V98C134 32 216 32 216 98V165Q216 201 210 216Z"/>
+ <path stroke-width="1" stroke-dasharray="2 4" d="M175 50Q151 63 151 100v68q0 29 6 45M175 50Q199 63 199 100v68q0 29 -6 45M175 54v43m0 42v70"/>
+ <path d="M144 65l-5 -5m67 5l5 -5m-77 37l-6 -2m88 0l6 -2m-87 92l-6 2m86 -2l6 2"/>
+ <g fill="white"><circle cx="162" cy="114" r="2.2"/><circle cx="188" cy="114" r="2.2"/></g>
+ <path d="M169 122q6 8 12 0"/>
+ <use href="#flower" x="175" y="48"/><use href="#flower" x="235" y="79"/><use href="#flower" x="115" y="106"/>
+ <path fill="#001838" d="M121 222Q175 195 229 222M118 229l12 47q1 5 7 5h76q6 0 7 -5l12 -47Z"/>
+ <rect fill="#001838" x="112" y="218" width="126" height="12" rx="4"/><use href="#flower" transform="translate(208 137) scale(.75)"/><use href="#flower" transform="translate(154 56) scale(.77)"/><use href="#flower" transform="translate(196 56) scale(.77)"/></g></svg>

@@ -3,7 +3,7 @@
   const gsap = window.gsap;
   if (!gsap) return;
   const frame = document.querySelector('.plant-frame');
-  const img = frame.querySelector('img');
+  const img = frame.querySelector('.art');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let effect;
   function stop() {

@@ -6,12 +6,15 @@
 Günlük bir hedef seçen öğrenciler, tamamladıkları günleri işaretleyerek bir kaktüs büyütür. Bir gün kaçırmak daha önce kazanılan aşamayı silmez. Bitki en uzun kesintisiz seriyi gösterir. Fikir, MISY2213 dersindeki alışkanlık takibi örneğinden ve kişisel sayfamdaki takvimden gelişti.
 
 ## İmza etkileşimi
-0, 1, 3, 5 ve 30 günlük seriler sırasıyla tohum, filiz, genç kaktüs, olgun kaktüs ve çiçekli kaktüs görsellerini açar. Demo sürgüsünü hareket ettirerek aynı takvimde beş aşamayı deneyebilirsin. Bir günün işaretini kaldırmak seriyi bölebilir. Demodan çıkınca kendi kayıtların geri gelir.
+0, 1, 7, 15, 30, 45, 60 ve 90 günlük seriler sırasıyla tohum, filiz, genç kaktüs, olgun kaktüs, ilk çiçekler, üçlü çiçek, bahar ve taç aşamalarını açar. 90 günlük demo sürgüsüyle sekiz aşamayı deneyebilirsin. Bir günün işaretini kaldırmak seriyi bölebilir. Demodan çıkınca kendi kayıtların geri gelir.
 
 ## Görsel dil
 Teknik çizim tarzı, bitkinin gelişimini adım adım incelemeyi kolaylaştırıyor. Lacivert zemin (#001838), mavi paneller (#00204A), beyaz çizgiler (#FFFFFF) ve turuncu vurgu (#FF771B) kullandım. Yazılar cihazın sistem fontuyla gösterilir (macOS’ta sistem fontu, Windows’ta Segoe UI).
 
 Beş çizim ChatGPT ile yürütülen görsel çalışmasından geliyor. stages klasöründeki PNG dosyalarını kullandım. Örnek üretim istemi (yeniden yazım) — “Aynı saksıyı ve kare kadrajı koru. Lacivert zemine ince beyaz teknik çizgilerle iki kollu bir kaktüs çiz. Tepesinde tek turuncu çiçek olsun. Yazı ekleme.”
+
+## Kişiselleştirme
+garden.js kaktüsün adını, saksı şeklini, rengini ve gökyüzü seçimini tarayıcıda saklar. Otomatik mod yerel saatle 06.00’da gündüze, 17.00’de gün batımına ve 20.00’de geceye geçer. CSS geçişleri ve yıldızlar hareket azaltma tercihine uyar.
 
 ## Teknoloji
 HTML sayfanın yapısını, CSS Grid takvimin yedi sütununu ve mobil düzeni oluşturur. [GSAP 3.13.0](https://gsap.com/standard-license/) giriş, sulama, büyüme ve çiçek kutlamasını zamanlar. Hareket azaltma tercihi açıksa efektler atlanır. İlham kaynağı [dersin GSAP demosu](https://web.meozkan.com/en/hafta/12/eglence#deneme). JavaScript Set her tarihi bir kez tutar. habit.js içinde calculateMaxConsecutiveStreak tarihleri UTC gün numaralarına çevirir, sıralar ve en uzun ardışık diziyi bulur. renderPlant uygun çizimi seçer. localStorage başlığı ve tarihleri aynı tarayıcıda saklar. Hesap veya cihazlar arası eşitleme yoktur.
@@ -30,4 +33,4 @@ Toplam gün ile ardışık gün farklı ölçülerdir. Örneğin ayın 1, 2 ve 4
 
 ## Kaynaklar ve lisanslar
 - [MISY2213, 12. hafta](https://web.meozkan.com/en/hafta/12) — fikir örneği ve proje yönergesi.
-- Görseller mevcut projenin beş yapay zekâ çizimidir. Stok görsel, harici ikon, ses, 3B model veya indirilen font yoktur. Sistem fontları dağıtılmaz.
+- İlk beş çizim PNG, son üç çizim ve saksılar bu proje için Codex ile hazırlanan özgün SVG çizimleridir. Stok görsel, harici ikon, ses, 3B model veya indirilen font yoktur. Sistem fontları dağıtılmaz.
