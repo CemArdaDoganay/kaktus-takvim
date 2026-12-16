@@ -1,4 +1,4 @@
-# Kaktüs Takvimi
+# Cactopia
 
 [Cem Arda Doğanay · Canlı uygulama](https://cemardadoganay.github.io/kaktus-takvim/)
 
