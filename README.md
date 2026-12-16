@@ -45,3 +45,7 @@ Toplam gün ile ardışık gün farklı ölçülerdir. Örneğin ayın 1, 2 ve 4
 ## Günlük ödül ve seri koruma
 
 Yerel takvim gününde bir kez **Ödülü al** düğmesiyle ortak bahçe bakiyesine bir koruyucu eklenir. Kullanılmayanlar birikir. Her koruyucu seçilen kaktüste işaretli veya korunan bir günün hemen ardından gelen geçmiş bir tarihi kapatır. Örneğin 1 ve 3 işaretliyken 2 korunursa seri 3, tamamlanan gün sayısı 2 olur. Turkuaz kesikli güne dokunmak koruyucuyu iade eder. Ödül ve kullanımlar aynı tarayıcıda tutulur. Demo bakiyeyi değiştirmez.
+
+## Defter düzeni
+
+Kaktüs soldaki lacivert noktalı çizim sayfasında, günler sağdaki krem (#FFF9E9) takvimde. Başlıkta Georgia, küçük notlarda cihazda bulunan Chalkboard SE veya Comic Sans MS kullanılır. Spiral, kâğıt bant ve gün halkası CSS ile, başlıktaki kaktüs ve tohumun yanındaki ok SVG ile çizildi. Telefonda sayfalar alt alta gelir.

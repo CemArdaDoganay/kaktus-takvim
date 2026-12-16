@@ -709,3 +709,79 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
 #shieldHelp{margin:.25rem 0;color:#c7d7ee}
 #gap{background:#103556;color:white;padding:.45rem;border-radius:8px;border:1px solid #527092;font:inherit;max-width:100%}
 .calendar-day.protected{background:#104b55;border:2px dashed #72e4d4;color:#affff4}
+
+/* Çizim defteri */
+[hidden]{display:none!important}
+:root{--paper:#fff9e9;--ink:#142f4b;--pencil:#536778;--rule:#c6d0ce;--note:"Chalkboard SE","Comic Sans MS",cursive}
+.container{max-width:1110px;padding-top:1.6rem}
+.habit-header,.tools,.habit-layout,.dash,.panel,#settings{border-radius:8px}
+.habit-header{align-items:center;margin-bottom:0;background:#001838ed;border-radius:12px 12px 0 0;border-bottom:0;padding:1.15rem 1.6rem}
+.brand{display:flex;gap:.9rem;align-items:center}
+.brand svg{width:64px;transform:rotate(-7deg);color:#e2f1cc;flex:none}
+.habit-header h1{font-family:Georgia,serif;font-weight:normal;font-style:italic;letter-spacing:-.04em;font-size:clamp(2rem,4vw,3.15rem)}
+.habit-header h1:before{display:none}
+.habit-subtitle{font-size:.9rem;color:#dfebed}
+.habit-name-field span{font:16px var(--note);text-transform:none;color:#ffc583;letter-spacing:0}
+.habit-name-field input{background:transparent;border:0;border-bottom:1px dashed #b9ccda;border-radius:0;padding:.22rem 0 .4rem}
+.tools{border-radius:0 0 10px 10px;border-top:1px dashed #ffffff45;background:#001838ed;padding:.6rem 1.5rem;margin-bottom:1.3rem}
+.tools select,#edit{font-size:.85rem;padding:.37rem .7rem}
+#pet{font:1.18rem var(--note);color:#ffcb90}
+.habit-layout{gap:0;align-items:stretch;margin-bottom:1.3rem;box-shadow:0 10px 30px #00132e40;border-radius:12px}
+.plant-card,.calendar-card{min-width:0;border:0;padding:1.6rem}
+.plant-card{position:relative;background-color:#001838;background-image:radial-gradient(#7099b035 .9px,transparent 1px);background-size:16px 16px;border-radius:12px 2px 2px 12px}
+.plant-card:before{content:"";position:absolute;z-index:1;top:-9px;left:36%;height:24px;width:28%;background:repeating-linear-gradient(105deg,#ffe0a5b8 0 7px,#fff0c6c4 7px 10px);transform:rotate(-4deg)}
+.plant-frame{border:0;margin-bottom:.65rem;max-width:295px;border-radius:0}
+.ink{position:absolute;inset:0;width:100%;z-index:1;pointer-events:none;color:#a5bbca;font-family:var(--note)}
+.plant-frame:not(:has([data-stage="1"])) .seed-note{display:none}
+#mood{justify-content:center;font:1rem var(--note);color:#ffd090}
+#mood span{flex:initial}
+#plant-stage-title{font:italic 1.7rem Georgia,serif}
+.stage-step{border-radius:4px}
+.calendar-card{background:var(--paper);color:var(--ink);border-radius:2px 12px 12px 2px;position:relative;box-shadow:inset 10px 0 16px -16px #392710}
+.calendar-card:before{content:"";position:absolute;left:-9px;top:4%;height:92%;width:18px;background:repeating-linear-gradient(transparent 0 22px,#b09e84 22px,#faedce 24px,#786f64 27px,transparent 28px 38px)}
+.stat-box{border:0;border-radius:0;background:none;padding:0 .5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.stat-box+.stat-box{border-left:1px solid var(--rule);padding-left:1.15rem}
+.habit-stats{padding-bottom:.7rem;border-bottom:1px dashed #899b99;margin-bottom:.85rem}
+.stat-label,#storage,#shieldHelp,.calendar-weekdays,.calendar-weekdays span,#shieldStatus{color:var(--pencil)}
+.stat-value{font:1.35rem var(--note);color:#a74310}
+.calendar-month-label{font: bold 1.55rem Georgia,serif;color:var(--ink)}
+.calendar-nav-btn,.calendar-day,.habit-btn-secondary,.habit-btn-ghost,#protect button,#gap{color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:5px}
+.calendar-day,.calendar-day-empty{aspect-ratio:auto;min-height:clamp(40px,4.3vw,60px)}
+.calendar-day{font:1.04rem var(--note)}
+.calendar-day:disabled:not(.is-checked){opacity:.56}
+.calendar-day.is-today{outline:2px solid #ce5b21;outline-offset:-3px;border-radius:48% 54% 47% 51%}
+.calendar-day.is-checked,.calendar-day.is-checked:hover{background:#ffae62;color:#102e46;border-color:#df8937}
+.calendar-day.protected{background:#d3eee6;border-color:#237769;color:#135c54}
+.calendar-card button:not(:disabled):hover{background:#ffe4b9;color:#172e4a}
+.calendar-card button:focus-visible{outline-color:#245887}
+#protect{background:#edf0df;border:0;border-left:3px solid #658967;border-radius:2px;margin-bottom:0}
+#protect button,#gap{border-color:#73918a}
+#demo,#reset-habit-btn{color:#993711}
+#demo-streak-btn{background:var(--ink);color:white}
+#demo-streak-btn:hover{background:#284d69}
+#storage{font-size:.78rem}
+.panel:not(#protect){background:#001838ed}
+.habit-section footer{text-align:center;padding:1rem;background:#001838d9;color:#d7e3ec;font: .85rem var(--note);border-radius:8px}
+@media(max-width:860px){
+.habit-header,.tools{padding:1rem}
+.habit-name-field{width:100%}
+.plant-card{border-radius:10px 10px 0 0}
+.calendar-card{border-radius:0 0 10px 10px}
+.calendar-card:before{display:none}
+.plant-frame{max-width:205px}
+.plant-card,.calendar-card{padding:1rem}
+.brand svg{width:43px}
+.brand{gap:.55rem}
+.stat-box{display:block;padding:0}
+.stat-box+.stat-box{padding-left:.65rem}
+.stat-value{display:block}
+.calendar-day{font-size:.92rem}
+.habit-subtitle{font-size:.81rem}
+.calendar-actions button{font-size:.79rem;padding:.5rem}
+}
+.jump{display:none}
+@media(max-width:860px){
+.jump{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;background:#001838ed;margin:-1.4rem 0 1.5rem;padding:.5rem 1rem;border-radius:0 0 10px 10px}
+.jump a{font-size:.81rem;color:#ffcd96;text-underline-offset:4px;padding:.35rem 0}
+#takvim,#bahce{scroll-margin-top:.65rem}
+}

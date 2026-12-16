@@ -5,19 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaktüs Takvimi · Günlük alışkanlık takibi</title>
   <link rel="icon" type="image/png" href="stages/asama-5.png">
-  <link rel="stylesheet" href="style.css?v=105">
+  <link rel="stylesheet" href="style.css?v=106">
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="stars"></div><div class="orb"></div></div>
   <main class="container">
     <section class="habit-section" aria-labelledby="aliskanlik-takvimi-baslik">
       <div class="habit-header">
-        <div>
-          <h1 id="aliskanlik-takvimi-baslik" class="section-title">Kaktüs Takvimi</h1>
-          <p class="habit-subtitle">Tamamladığın günleri işaretle. 30. günde çiçek aç, 90. günde tacını kazan.</p>
+        <div class="brand">
+          <svg viewBox="0 0 70 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 56L24 22C24 9 43 9 44 22L45 55M24 43Q7 44 7 29Q7 22 14 25L15 32Q16 36 24 35M45 38Q61 37 60 23Q59 17 54 20L53 27Q52 31 45 30M19 55L52 54L51 61L20 62ZM22 62L26 74L46 73L49 61M30 29V30M38 29V30M31 35Q34 39 37 35M27 19L23 16M44 46L49 44"/>
+          <path stroke="#ffa252" d="M34 13Q20 6 30 5L34 9Q37 -2 40 5L37 11L42 9M5 52L13 50M57 50L64 54M58 59L63 60"/>
+          </svg><div><h1 id="aliskanlik-takvimi-baslik" class="section-title">Kaktüs Takvimi</h1>
+          <p class="habit-subtitle">30. günde çiçek, 90. günde taç.</p></div>
         </div>
         <label class="habit-name-field" for="habit-title-input">
-          <span>Takip edilen alışkanlık</span>
+          <span>Bu aralar hedefim</span>
           <input
             type="text"
             id="habit-title-input"
@@ -28,28 +31,6 @@
         </label>
       </div>
 
-      <div class="dash">
-          <section class="panel">
-            <div class="line"><h2>Bahçem</h2><button id="newPlant">+ Kaktüs ekle</button></div>
-            <form id="create" hidden class="line"><input required maxlength="60" id="goal" placeholder="Yeni alışkanlık" aria-label="Yeni alışkanlık"><button>Ekle</button></form>
-            <div id="plants"></div>
-          </section>
-          <section class="panel">
-            <div class="line"><h2>Pomodoro</h2><span id="mode">Odak · 25 dk</span></div>
-            <div class="line"><strong id="clock" role="timer">25:00</strong><button id="run">Başlat</button><button id="restart">Sıfırla</button></div>
-            <div class="line"><small id="sessions" role="status"></small><button id="swap">Molaya geç</button></div>
-          </section>
-        </div>
-        <section class="panel line reward">
-          <svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 3L36 9V21Q35 33 20 41Q5 33 4 21V9Z" fill="#153c57" stroke="#74e2dc" stroke-width="2"/><path d="M20 13V29M12 21H28" stroke="#ffb461" stroke-width="4" stroke-linecap="round"/></svg>
-          <div><h2>Günlük ödül</h2><small id="balance"></small></div>
-          <button id="claim">Ödülü al · +1 koruyucu</button>
-        </section>
-        <div class="panel weather">
-          <strong id="forecast" role="status">Hava durumu alınıyor…</strong>
-          <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
-          <form id="locationForm" class="line"><input id="city" type="search" required maxlength="64" placeholder="Şehir ara" aria-label="Şehir ara"><button>Göster</button></form>
-        </div>
         <div class="tools">
         <strong id="pet">Kaktüsüm</strong>
         <label>Gökyüzü <select id="sky"><option value="auto">Otomatik</option><option value="day">Gündüz</option><option value="dusk">Gün batımı</option><option value="night">Gece</option></select></label>
@@ -60,9 +41,11 @@
         <label>Saksı<select id="pot"><option value="classic">Klasik</option><option value="round">Yuvarlak</option><option value="diamond">Baklava desenli</option></select></label>
         <label>Renk<select id="color"><option value="#001838">Lacivert</option><option value="#b64c29">Kiremit</option><option value="#197568">Yeşim</option><option value="#7351a6">Lavanta</option></select></label>
       </div>
+      <nav class="jump" aria-label="Hızlı erişim"><a href="#takvim">Takvime git ↓</a><a href="#bahce">Bahçem ve Pomodoro ↓</a></nav>
       <div class="habit-layout">
         <article class="plant-card" aria-live="polite">
           <div class="plant-frame">
+            <svg class="ink" viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M27 38l12 1m-6 -7v13M270 244v16m-7 -9l15 2M264 54q9 4 11 -10q-1 12 11 12q-13 0 -13 12q0 -11 -9 -14M42 244l6 -9m0 13l7 -6"/><g class="seed-note"><path stroke="#ffad65" d="M76 92Q102 158 149 174l-12 -1m12 1l-5 -10"/><text x="48" y="81" fill="#ffd49b" stroke="none" font-size="18" transform="rotate(-7 48 81)">ilk adım!</text></g></svg>
             <div class="art"><img
               id="plant-image"
               src="stages/asama-1.png"
@@ -85,14 +68,14 @@
           </div>
         </article>
 
-        <div class="calendar-card">
+        <div class="calendar-card" id="takvim">
           <div class="habit-stats">
             <div class="stat-box">
               <span class="stat-label">En uzun seri</span>
               <strong id="streak-count" class="stat-value">0 gün</strong>
             </div>
             <div class="stat-box">
-              <span class="stat-label">Toplam İşaretli</span>
+              <span class="stat-label">Tamamlanan</span>
               <strong id="total-count" class="stat-value">0 gün</strong>
             </div>
           </div>
@@ -125,19 +108,42 @@
             <small id="shieldStatus" role="status"></small>
           </div>
           <div class="calendar-actions">
-            <button type="button" id="today-btn" class="habit-btn-secondary">Bugüne Git</button>
+            <button type="button" id="today-btn" class="habit-btn-secondary">Bugüne dön</button>
             <button type="button" id="demo-streak-btn" class="habit-btn-secondary">90 günlük demo</button>
             <button type="button" id="reset-habit-btn" class="habit-btn-ghost">Günleri temizle</button>
           </div>
           <p id="storage" role="status">Kayıtların yalnızca bu tarayıcıda saklanır.</p>
         </div>
       </div>
+      <div class="dash" id="bahce">
+          <section class="panel">
+            <div class="line"><h2>Bahçem</h2><button id="newPlant">+ Kaktüs ekle</button></div>
+            <form id="create" hidden class="line"><input required maxlength="60" id="goal" placeholder="Yeni alışkanlık" aria-label="Yeni alışkanlık"><button>Ekle</button></form>
+            <div id="plants"></div>
+          </section>
+          <section class="panel">
+            <div class="line"><h2>Pomodoro</h2><span id="mode">Odak · 25 dk</span></div>
+            <div class="line"><strong id="clock" role="timer">25:00</strong><button id="run">Başlat</button><button id="restart">Sıfırla</button></div>
+            <div class="line"><small id="sessions" role="status"></small><button id="swap">Molaya geç</button></div>
+          </section>
+        </div>
+        <section class="panel line reward">
+          <svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 3L36 9V21Q35 33 20 41Q5 33 4 21V9Z" fill="#153c57" stroke="#74e2dc" stroke-width="2"/><path d="M20 13V29M12 21H28" stroke="#ffb461" stroke-width="4" stroke-linecap="round"/></svg>
+          <div><h2>Günlük ödül</h2><small id="balance"></small></div>
+          <button id="claim">Ödülü al · +1 koruyucu</button>
+        </section>
+        <div class="panel weather">
+          <strong id="forecast" role="status">Hava durumu alınıyor…</strong>
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+          <form id="locationForm" class="line"><input id="city" type="search" required maxlength="64" placeholder="Şehir ara" aria-label="Şehir ara"><button>Göster</button></form>
+        </div>
+      <footer>Çizim defteri &nbsp; / &nbsp; Cem Arda Doğanay &nbsp; · &nbsp; MISY 2213</footer>
     </section>
 
   </main>
   <script src="gsap.min.js"></script>
-  <script src="dashboard.js?v=105"></script>
-  <script src="garden.js?v=105"></script>
-  <script src="motion.js?v=105"></script>
-  <script src="habit.js?v=105"></script>
+  <script src="dashboard.js?v=106"></script>
+  <script src="garden.js?v=106"></script>
+  <script src="motion.js?v=106"></script>
+  <script src="habit.js?v=106"></script>
 </body></html>
