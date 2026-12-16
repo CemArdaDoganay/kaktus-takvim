@@ -6,7 +6,7 @@
 Günlük bir hedef seçen öğrenciler, tamamladıkları günleri işaretleyerek bir kaktüs büyütür. Bir gün kaçırmak daha önce kazanılan aşamayı silmez. Bitki en uzun kesintisiz seriyi gösterir. Fikir, MISY2213 dersindeki alışkanlık takibi örneğinden ve kişisel sayfamdaki takvimden gelişti.
 
 ## İmza etkileşimi
-0, 1, 3, 5 ve 7 günlük seriler sırasıyla tohum, filiz, genç kaktüs, olgun kaktüs ve çiçekli kaktüs görsellerini açar. Demo sürgüsünü hareket ettirerek aynı takvimde beş aşamayı deneyebilirsin. Bir günün işaretini kaldırmak seriyi bölebilir. Demodan çıkınca kendi kayıtların geri gelir.
+0, 1, 3, 5 ve 30 günlük seriler sırasıyla tohum, filiz, genç kaktüs, olgun kaktüs ve çiçekli kaktüs görsellerini açar. Demo sürgüsünü hareket ettirerek aynı takvimde beş aşamayı deneyebilirsin. Bir günün işaretini kaldırmak seriyi bölebilir. Demodan çıkınca kendi kayıtların geri gelir.
 
 ## Görsel dil
 Teknik çizim tarzı, bitkinin gelişimini adım adım incelemeyi kolaylaştırıyor. Lacivert zemin (#001838), mavi paneller (#00204A), beyaz çizgiler (#FFFFFF) ve turuncu vurgu (#FF771B) kullandım. Yazılar cihazın sistem fontuyla gösterilir (macOS’ta sistem fontu, Windows’ta Segoe UI).

@@ -20,26 +20,26 @@
       alt: "Aşama 2: Saksıdan çıkan küçük kaktüs filizi teknik çizim illüstrasyonu",
     },
     {
-      minStreak: 3,
+      minStreak: 7,
       title: "Genç Kaktüs",
-      shortLabel: "3+ gün",
-      description: "Üst üste 3 günü geçtin! Gövdesi güçleniyor ve ilk kolu belirmeye başladı.",
+      shortLabel: "7+ gün",
+      description: "Bir haftayı tamamladın! Gövdesi güçleniyor ve ilk kolu belirmeye başladı.",
       image: "stages/asama-3.png",
       alt: "Aşama 3: Tek kollu genç kaktüs teknik çizim illüstrasyonu",
     },
     {
-      minStreak: 5,
+      minStreak: 15,
       title: "Olgun Kaktüs",
-      shortLabel: "5+ gün",
-      description: "Harika istikrar! İki kolu da büyüdü ve tepesinde çiçek tomurcuğu belirdi.",
+      shortLabel: "15+ gün",
+      description: "15 günlük seriye ulaştın! İki kolu da büyüdü ve tepesinde çiçek tomurcuğu belirdi.",
       image: "stages/asama-4.png",
       alt: "Aşama 4: İki kollu ve tomurcuklu olgun kaktüs teknik çizim illüstrasyonu",
     },
     {
-      minStreak: 7,
+      minStreak: 30,
       title: "Çiçek Açan Kaktüs",
-      shortLabel: "7+ gün",
-      description: "Tebrikler! 7 günlük seriyle kaktüsün en güçlü haline ulaştı ve turuncu çiçek açtı.",
+      shortLabel: "30+ gün",
+      description: "Tebrikler! 30 günlük seriyle kaktüsün en güçlü haline ulaştı ve turuncu çiçek açtı.",
       image: "stages/asama-5.png",
       alt: "Aşama 5: Turuncu çiçek açmış tam gelişmiş kaktüs teknik çizim illüstrasyonu",
     },
@@ -304,9 +304,9 @@
   demoBtn.addEventListener("click", () => {
     demo.hidden = !demo.hidden;
     resetBtn.hidden = habitInput.disabled = !demo.hidden;
-    demoBtn.textContent = demo.hidden ? "7 günlük demo" : "Demodan çık";
+    demoBtn.textContent = demo.hidden ? "30 günlük demo" : "Demodan çık";
     if (!demo.hidden) {
-      slider.value = 7;
+      slider.value = slider.max;
       preview();
       slider.focus();
       return;
