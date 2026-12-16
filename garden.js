@@ -1,7 +1,7 @@
 (() => {
   const get = id => document.getElementById(id);
   const fields = ['sky','nickname','pot','color'].map(get);
-  const key = 'cem_garden_v1';
+  const key = 'cem_garden_v1' + orchard.suffix;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     for (const f of fields) {
@@ -32,6 +32,7 @@
     render();
     try { localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(x=>[x.id,x.value])))); }
     catch {get('storage').textContent='Ayarlar kaydedilemedi.'}
+    orchard.draw();
   };
   render();
   setInterval(sky,60000);

@@ -63,8 +63,8 @@
     "Aralık",
   ];
 
-  const STORAGE_DATES_KEY = "cem_habit_dates_v1";
-  const STORAGE_TITLE_KEY = "cem_habit_title_v1";
+  const STORAGE_DATES_KEY = "cem_habit_dates_v1" + orchard.suffix;
+  const STORAGE_TITLE_KEY = "cem_habit_title_v1" + orchard.suffix;
 
   const calendarGrid = document.getElementById("calendar-grid");
   const monthLabel = document.getElementById("calendar-month-label");
@@ -221,6 +221,14 @@
     streakEl.textContent = `${streak} gün`;
     totalEl.textContent = `${checkedDates.size} gün`;
     renderPlant(streak);
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate()-1);
+    const recent = checkedDates.has(formatDateKey(yesterday.getFullYear(),yesterday.getMonth(),yesterday.getDate()));
+    const happy = checkedDates.has(todayKey);
+    const lonely = !happy && !recent && checkedDates.size > 0;
+    document.querySelector('#mouth').setAttribute('d', happy ? 'M11 23Q20 36 29 23' : lonely ? 'M13 28Q20 20 27 28' : 'M14 24Q20 28 26 24');
+    document.querySelector('#voice').textContent = happy ? 'Mutluyum! Bugünkü hedefi tamamladık.' : lonely ? 'Seni özledim. Bugün yeniden başlayalım mı?' : recent ? 'Heyecanlıyım! Dünkü seriye devam edelim.' : 'Hazırım! İlk günümüzü bekliyorum.';
+    if (demo.hidden) orchard.draw();
     const stage = getStageForStreak(streak);
     const growth = stage > previousStage;
     if (water || stage !== previousStage) {
@@ -340,6 +348,7 @@
   if (habitInput) {
     habitInput.addEventListener("input", () => {
       saveHabitTitle(habitInput.value);
+      orchard.draw();
     });
   }
 

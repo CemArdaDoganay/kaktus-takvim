@@ -672,3 +672,31 @@ body{isolation:isolate}
 .habit-header{background:linear-gradient(110deg,#001838ef 36%,#00183899)}
 .orb{top:2rem}
 }
+.dash{display:grid;grid-template-columns:1.4fr 1fr;gap:.8rem}
+.panel{min-width:0;background:#001838ed;border:1px solid #ffffff30;border-radius:16px;padding:1rem 1.25rem;margin-bottom:.8rem}
+.panel h2{font-size:1.08rem}
+.line,.weather,#mood{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.line{justify-content:space-between}
+.panel button,.panel input{background:#00204a;color:white;padding:.45rem .7rem;border-radius:9px;border:1px solid #527092;font:inherit;font-size:.86rem;max-width:100%}
+.panel button:hover,#plants button[aria-pressed=true]{border-color:#ff994f}
+.panel small,.weather a,#mode{color:#bfd5f4;font-size:.8rem}
+.panel input{min-width:0;width:10rem;flex:auto}
+#run{background:#ff994f;color:#001838;font-weight:700}
+#clock{font-size:2rem;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#plants{display:flex;gap:.5rem;overflow:auto;margin-top:.65rem;padding-bottom:.25rem}
+#plants button{display:flex;align-items:center;gap:.4rem;flex:none;text-align:left;padding:.35rem;max-width:100%}
+#plants img{width:56px;border-radius:7px}
+#plants span,#plants small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:190px}
+#locationForm{margin-left:auto;max-width:100%}
+#forecast{overflow-wrap:anywhere}
+#create{margin-top:.5rem}
+#mood{color:#ffcd96;margin-bottom:1rem;font-size:.92rem}
+#mood span{flex:1}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+.sky{z-index:-2}
+[data-weather="Karlı"]:before{background:radial-gradient(3px 3px at 20% 50%,white,transparent) 0 0/53px 63px;animation:fall 4s linear infinite}
+[data-weather="Yağmurlu"]:before,[data-weather="Gök gürültülü"]:before{background:linear-gradient(110deg,transparent 46%,#99dfff85 49%,transparent 53%) 0 0/35px 40px;animation:fall .7s linear infinite}
+@keyframes fall{to{background-position:0 126px}}
+@media(max-width:860px){.dash{grid-template-columns:1fr;gap:0}.panel{padding:.8rem}#locationForm{margin:0;width:100%}#plants span{max-width:155px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+[data-weather="Bulutlu"]:before,[data-weather="Sisli"]:before{background:radial-gradient(ellipse at 12% 15%,#e3edf84f,transparent 38%),radial-gradient(ellipse at 88% 48%,#d9eeff48,transparent 45%)}

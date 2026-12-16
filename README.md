@@ -34,3 +34,10 @@ Toplam gün ile ardışık gün farklı ölçülerdir. Örneğin ayın 1, 2 ve 4
 ## Kaynaklar ve lisanslar
 - [MISY2213, 12. hafta](https://web.meozkan.com/en/hafta/12) — fikir örneği ve proje yönergesi.
 - İlk beş çizim PNG, son üç çizim ve saksılar bu proje için Codex ile hazırlanan özgün SVG çizimleridir. Stok görsel, harici ikon, ses, 3B model veya indirilen font yoktur. Sistem fontları dağıtılmaz.
+
+## Bahçe, hava ve odak
+
+- **Bahçem** bölümünde her hedefin kendi takvimi, adı ve saksısı var. İlk kaktüs önceki sürümdeki kayıtları kullanır. Başka bir kaktüse geçince açık demo kapanır.
+- Kaktüs bugün işaretliyse mutlu, yalnızca dün işaretliyse heyecanlı, daha eski kayıtlarda özlemli görünür. Boş takvimde ilk günü bekler.
+- [Open-Meteo](https://open-meteo.com/) hava ve şehir araması verilerini sağlar ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Başlangıç şehri İstanbul. Aramada ilk eşleşme kullanılır. Şehir sorgusu ve şehir koordinatları hizmete gönderilir. Cihaz konumu okunmaz. Hava 15 dakikada bir yenilenir.
+- Pomodoro tüm bahçe için ortak çalışır. 25 dakika odaklan, sonra 5 dakikalık molayı başlat. Bitiş zamanı kaydedildiği için sayfayı yenileyebilirsin. Seans bitince gün otomatik işaretlenmez.
