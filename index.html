@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cactopia · Günlük alışkanlık takibi</title>
   <link rel="icon" type="image/png" href="stages/asama-5.png">
-  <link rel="stylesheet" href="style.css?v=106">
+  <link rel="stylesheet" href="style.css?v=107">
 </head>
 <body>
   <div class="sky" aria-hidden="true"><div class="stars"></div><div class="orb"></div></div>
@@ -116,10 +116,10 @@
         </div>
       </div>
       <div class="dash" id="bahce">
-          <section class="panel">
-            <div class="line"><h2>Bahçem</h2><button id="newPlant">+ Kaktüs ekle</button></div>
+          <section class="panel greenhouse" aria-labelledby="garden-title">
+            <div class="line"><h2 id="garden-title">Bahçem</h2><button id="newPlant">+ Kaktüs ekle</button></div>
             <form id="create" hidden class="line"><input required maxlength="60" id="goal" placeholder="Yeni alışkanlık" aria-label="Yeni alışkanlık"><button>Ekle</button></form>
-            <div id="plants"></div>
+            <div id="plants" role="group" aria-label="Bahçedeki kaktüsler"></div>
           </section>
           <section class="panel">
             <div class="line"><h2>Pomodoro</h2><span id="mode">Odak · 25 dk</span></div>
@@ -142,7 +142,7 @@
 
   </main>
   <script src="gsap.min.js"></script>
-  <script src="dashboard.js?v=106"></script>
+  <script src="dashboard.js?v=107"></script>
   <script src="garden.js?v=106"></script>
   <script src="motion.js?v=106"></script>
   <script src="habit.js?v=106"></script>

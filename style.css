@@ -683,10 +683,6 @@ body{isolation:isolate}
 .panel input{min-width:0;width:10rem;flex:auto}
 #run{background:#ff994f;color:#001838;font-weight:700}
 #clock{font-size:2rem;font-variant-numeric:tabular-nums;letter-spacing:-1px}
-#plants{display:flex;gap:.5rem;overflow:auto;margin-top:.65rem;padding-bottom:.25rem}
-#plants button{display:flex;align-items:center;gap:.4rem;flex:none;text-align:left;padding:.35rem;max-width:100%}
-#plants img{width:56px;border-radius:7px}
-#plants span,#plants small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:190px}
 #locationForm{margin-left:auto;max-width:100%}
 #forecast{overflow-wrap:anywhere}
 #create{margin-top:.5rem}
@@ -697,7 +693,7 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
 [data-weather="Karlı"]:before{background:radial-gradient(3px 3px at 20% 50%,white,transparent) 0 0/53px 63px;animation:fall 4s linear infinite}
 [data-weather="Yağmurlu"]:before,[data-weather="Gök gürültülü"]:before{background:linear-gradient(110deg,transparent 46%,#99dfff85 49%,transparent 53%) 0 0/35px 40px;animation:fall .7s linear infinite}
 @keyframes fall{to{background-position:0 126px}}
-@media(max-width:860px){.dash{grid-template-columns:1fr;gap:0}.panel{padding:.8rem}#locationForm{margin:0;width:100%}#plants span{max-width:155px}}
+@media(max-width:860px){.dash{grid-template-columns:1fr;gap:0}.panel{padding:.8rem}#locationForm{margin:0;width:100%}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 [data-weather="Bulutlu"]:before,[data-weather="Sisli"]:before{background:radial-gradient(ellipse at 12% 15%,#e3edf84f,transparent 38%),radial-gradient(ellipse at 88% 48%,#d9eeff48,transparent 45%)}
 .reward{justify-content:flex-start}
@@ -785,3 +781,57 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
 .jump a{font-size:.81rem;color:#ffcd96;text-underline-offset:4px;padding:.35rem 0}
 #takvim,#bahce{scroll-margin-top:.65rem}
 }
+
+/* Noktalı sera çizimi ve saksı etiketleri */
+.greenhouse { grid-column: 1 / -1; }
+#plants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+  gap: .9rem;
+  margin-top: .85rem;
+  padding: .8rem;
+  background: radial-gradient(#7795aa55 1px, transparent 1px) 0 0 / 13px 13px, #001838;
+  border: 1px solid #64819a75;
+  border-radius: 6px;
+}
+#plants button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0 0 .5rem;
+  background: #001838;
+  border-color: #64819a75;
+  border-radius: 5px;
+  text-align: center;
+}
+#plants img {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 14vw, 152px);
+  object-fit: contain;
+}
+.garden-tag {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .17rem;
+  margin: 0 .45rem;
+  padding: .4rem .45rem;
+  background: #fff9e9;
+  border-top: 4px solid #829ba7;
+  color: #142f4b;
+  overflow-wrap: anywhere;
+}
+.garden-tag strong { font: bold 1rem var(--note); }
+.garden-tag small { margin-top: auto; color: #536778; }
+#plants button[aria-pressed=true] .garden-tag { background: #ffd09b; border-color: #ec8b3b; }
+#plants button:focus-visible { outline: 2px solid #ffd09b; outline-offset: 2px; }
+#takvim { scroll-margin-top: 1rem; }
+@media (max-width: 580px) {
+  #plants { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: .45rem; }
+  .garden-tag { margin-inline: .25rem; padding-inline: .25rem; }
+}
+#bahce { grid-template-columns: minmax(0, 1fr); gap: 0; }

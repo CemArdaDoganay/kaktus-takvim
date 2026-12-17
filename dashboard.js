@@ -10,7 +10,10 @@ const orchard = (() => {
   const ids = read('cacti_ids',['']);
   const suffix = read('cacti_current','');
   function select(id) {
-    if (write('cacti_current',id)) location.reload();
+    if (write('cacti_current',id)) {
+      history.replaceState(null, '', '#takvim');
+      location.reload();
+    }
   }
   el('newPlant').onclick=()=>{
     el('create').hidden=!el('create').hidden;
@@ -42,11 +45,20 @@ const orchard = (() => {
       const b=document.createElement('button');
       b.setAttribute('aria-pressed',String(id===suffix));
       const img=new Image();img.alt='';img.src='stages/asama-'+stage+(stage>5?'.svg':'.png');
-      const label=document.createElement('span');
-      label.textContent=title||(id?'Hedef':'Günlük kodlama ve proje çalışması');
-      const info=document.createElement('small');
-      info.textContent=(read('cem_garden_v1'+id,{}).nickname||'Kaktüsüm')+' · '+days.length+' gün';
-      label.append(info);b.append(img,label);b.onclick=()=>{if(id!==suffix)select(id)};
+      const tag = document.createElement('span');
+      tag.className = 'garden-tag';
+      const name = document.createElement('strong');
+      name.textContent = read('cem_garden_v1'+id,{}).nickname?.trim() || 'Kaktüsüm';
+      const goal = document.createElement('span');
+      goal.textContent = title || (id ? 'Hedef' : 'Günlük kodlama ve proje çalışması');
+      const progress = document.createElement('small');
+      progress.textContent = days.length + ' gün tamamlandı';
+      tag.append(name, goal, progress);
+      b.append(img, tag);
+      b.onclick = () => {
+        if (id !== suffix) select(id);
+        else document.getElementById('takvim').scrollIntoView({block:'start'});
+      };
       el('plants').append(b);
     }
   }
